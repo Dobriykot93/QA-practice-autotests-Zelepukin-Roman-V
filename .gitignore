@@ -1,0 +1,16 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Кэш Python и pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Отчеты (если добавим генерацию HTML-отчетов)
+reports/
+*.html
+
+# Настройки IDE (PyCharm)
+.idea/

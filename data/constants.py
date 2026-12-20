@@ -51,3 +51,15 @@ INVALID_PASSWORDS = [
     ("Abzrvfg!", "Low password complexity"),      # нет цифры
     ("Azrvef12", "Low password complexity"),      # нет особого символа
 ]
+NAME_CHECKBOXES = [
+    "One",
+    "Two",
+    "Three",
+]
+
+MULTI_CHECKBOX_CASES = [
+    (["One", "Two"]),
+    (["Two", "Three"]),
+    (["One", "Three"]),
+    (["One", "Two", "Three"]),
+]

@@ -1,8 +1,10 @@
 from playwright.sync_api import Page, expect
 from pages.single_ui_elements_page import SingleUiElements
-from pages.disabled_buttons_page import ButtonsPage
+from pages.buttons_page import ButtonsPage
 
-def test_disabled_button(page: Page):
+# ---disabled_buttons---
+
+def test_disabled_button_page(page: Page):
     SingleUiElements(page).open_buttons_on_single_ui_elements()
     ButtonsPage(page).click_disabled_button()
 

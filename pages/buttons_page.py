@@ -6,6 +6,30 @@ class ButtonsPage:
     def __init__(self, page: Page):
         self.page = page
 
+                            # ---buttons---
+
+    # --- Локаторы ---
+    @property
+    def button_locator(self):
+        return self.page.locator("#submit-id-submit")
+
+    # --- ДЕЙСТВИЯ ---
+
+    def open_simple_button_page(self):
+        self.open_buttons("Simple button").click()
+
+    def click_button_locator(self):
+        self.button_locator.click()
+
+    def expect_result_button(self):
+        expect(self.result_text_button).to_have_text("Submitted")
+
+    def expect_name_button(self):
+        expect(self.button_locator).to_have_value("Click")
+
+
+                            # ---disabled_buttons---
+
     # --- Локаторы ---
 
     def open_buttons(self, name: str):
@@ -27,9 +51,6 @@ class ButtonsPage:
         return self.page.locator("#result-text")
 
     # --- ДЕЙСТВИЯ ---
-
-    def click_simple_button_page(self):
-        self.open_buttons("Simple button").click()
 
     def click_disabled_button(self):
         self.open_buttons("Disabled").click()

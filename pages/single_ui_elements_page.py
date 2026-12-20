@@ -16,7 +16,7 @@ class SingleUiElements:
 
     def open_section_single_ui_elements(self, name: str):
         self.single_ui_elements.click()
-        self.page.get_by_role("link", name=name).click()
+        self.page.locator("#sidebar").get_by_role("link", name=name, exact=True).click()
 
     def open_inputs_on_single_ui_elements(self):
         self.open_section_single_ui_elements("Inputs")

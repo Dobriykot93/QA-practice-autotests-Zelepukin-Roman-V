@@ -1,4 +1,5 @@
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Page
+import allure
 
 
 class SingleUiElements:
@@ -11,21 +12,21 @@ class SingleUiElements:
         return self.page.get_by_text("Single UI Elements")
 
     # --- ДЕЙСТВИЯ ---
+    @allure.step("Открыть дерево Single UI Elements")
     def open_tree_menu_page(self):
         self.single_ui_elements.click()
 
+    @allure.step("Открыть раздел «{name}» в меню Single UI Elements")
     def open_section_single_ui_elements(self, name: str):
         self.single_ui_elements.click()
         self.page.locator("#sidebar").get_by_role("link", name=name, exact=True).click()
 
     def open_inputs_on_single_ui_elements(self):
-        self.open_section_single_ui_elements("Inputs")
+        self.open_section_single_ui_elements("Inputs") # тут клик идет, но в основной функции
 
     def open_buttons_on_single_ui_elements(self):
         self.open_section_single_ui_elements("Buttons")
 
-    def open_checkbox_on_single_ui_elements(self):
-        self.open_section_single_ui_elements("Checkbox")
 
     def open_select_on_single_ui_elements(self):
         self.open_section_single_ui_elements("Select")

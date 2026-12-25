@@ -1,6 +1,8 @@
 import pytest
-from helpers.navigation import click_on_single_ui_elements
 from playwright.sync_api import Page, expect
+from pages.single_ui_elements_page import SingleUiElements
+import allure
+
 
 def test_check_of_header(page: Page):
     expect(page).to_have_title("Home Page | QA Practice")
@@ -10,7 +12,7 @@ def test_check_of_header(page: Page):
 
 def test_open_tree_menu(page: Page, tree_menu_element):
     """открытие дерева меню"""
-    click_on_single_ui_elements(page)
+    SingleUiElements(page).open_tree_menu_page()
     expect(page.locator("#sidebar").get_by_role("link", name=tree_menu_element, exact=True)).to_be_visible()
 
 
